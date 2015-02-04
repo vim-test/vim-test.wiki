@@ -2,7 +2,7 @@
 
 It's difficult to run individual tests with Minitest, because it doesn't accept line numbers (like RSpec), it only accepts regexes and test names. Test.vim, however, polyfills this feature by parsing the file to determine which test is the closest to your cursor, and constructs a regex.
 
-All of the Minitest syntaxes are supported:
+All of the Minitest syntaxes are supported (below are commands that test.vim generates):
 
 * Classic unit syntax
 
