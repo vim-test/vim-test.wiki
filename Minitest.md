@@ -13,6 +13,10 @@ All of the Minitest syntaxes are supported:
     end
   end
   ```
+  ```sh
+  # test.vim generates
+  ruby -I test math_test.rb --name /MathTest#test_addition/
+  ```
 
 * Rails' unit syntax
 
@@ -22,6 +26,10 @@ All of the Minitest syntaxes are supported:
       assert_equal 2, 1 + 1
     end
   end
+  ```
+  ```sh
+  # test.vim generates:
+  ruby -I test math_test.rb --name '/MathTest#test_addition/'
   ```
 
 * Classic spec syntax
@@ -33,6 +41,10 @@ All of the Minitest syntaxes are supported:
     end
   end
   ```
+  ```sh
+  # test.vim generates:
+  ruby -I test math_test.rb --name '/Math#test_\d+_adds numbers/'
+  ```
 
 * Explicit spec syntax
 
@@ -43,3 +55,25 @@ All of the Minitest syntaxes are supported:
     end
   end
   ```
+  ```sh
+  # test.vim generates:
+  ruby -I test math_test.rb --name '/MathTest#test_\d+_adds numbers/'
+  ```
+
+## Rake improvements
+
+Whether or not you're using Rake for running your Minitest suite, Test.vim has you covered.
+
+When using Rake, it's really difficult to pass test options. Luckily, test.vim has solved that problem for you. Just type in a normal `TestFile --seed 1234`, and test.vim will internally construct the proper command:
+
+```
+[bundle exec] rake test TEST="your_file_test.rb" TESTOPTS="--seed=1234"
+```
+
+## No Rake improvements
+
+When not using Rake, it's really difficult to run the whole test suite. Test.vim has got your back here as well. If you type `:TestSuite`, test.vim will run:
+
+```
+[bundle exec] ruby -I test -e 'Dir["./test/**/*_test.rb"].each &method(:require)'
+```
