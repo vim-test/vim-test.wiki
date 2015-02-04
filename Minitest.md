@@ -13,8 +13,7 @@ All of the Minitest syntaxes are supported:
     end
   end
   ```
-  ```sh
-  # test.vim generates
+  ```
   ruby -I test math_test.rb --name '/MathTest#test_addition/'
   ```
 
