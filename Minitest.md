@@ -15,7 +15,7 @@ All of the Minitest syntaxes are supported:
   ```
   ```sh
   # test.vim generates
-  ruby -I test math_test.rb --name /MathTest#test_addition/
+  ruby -I test math_test.rb --name '/MathTest#test_addition/'
   ```
 
 * Rails' unit syntax
