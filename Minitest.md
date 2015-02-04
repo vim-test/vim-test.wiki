@@ -27,8 +27,7 @@ All of the Minitest syntaxes are supported:
     end
   end
   ```
-  ```sh
-  # test.vim generates:
+  ```
   ruby -I test math_test.rb --name '/MathTest#test_addition/'
   ```
 
@@ -41,8 +40,7 @@ All of the Minitest syntaxes are supported:
     end
   end
   ```
-  ```sh
-  # test.vim generates:
+  ```
   ruby -I test math_test.rb --name '/Math#test_\d+_adds numbers/'
   ```
 
@@ -55,8 +53,7 @@ All of the Minitest syntaxes are supported:
     end
   end
   ```
-  ```sh
-  # test.vim generates:
+  ```
   ruby -I test math_test.rb --name '/MathTest#test_\d+_adds numbers/'
   ```
 
