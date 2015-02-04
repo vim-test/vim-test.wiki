@@ -64,16 +64,18 @@ All of the Minitest syntaxes are supported:
 
 Whether or not you're using Rake for running your Minitest suite, Test.vim has you covered.
 
-When using Rake, it's really difficult to pass test options. Luckily, test.vim has solved that problem for you. Just type in a normal `TestFile --seed 1234`, and test.vim will internally construct the proper command:
-
+When using Rake, it's really difficult to pass test options. Luckily, test.vim has solved that problem for you:
+ 
 ```
-rake test TEST="your_file_test.rb" TESTOPTS="--seed=1234"
+:TestFile --seed 1234
+=> rake test TEST="your_file_test.rb" TESTOPTS="--seed=1234"
 ```
 
 ## No Rake improvements
 
-When not using Rake, it's really difficult to run the whole test suite. Test.vim has got your back here as well. If you type `:TestSuite`, test.vim will run:
+When not using Rake, it's really difficult to run the whole test suite. Test.vim has got your back here as well:
 
 ```
-ruby -I test -e 'Dir["./test/**/*_test.rb"].each &method(:require)'
+:TestSuite
+=> ruby -I test -e 'Dir["./test/**/*_test.rb"].each &method(:require)'
 ```
