@@ -2,7 +2,7 @@
 
 It's difficult to run individual tests with Minitest, because it doesn't accept line numbers (like RSpec), it only accepts regexes and test names. Test.vim, however, polyfills this feature by parsing the file to determine which test is the closest to your cursor, and constructs a regex.
 
-All of the Minitest syntaxes are supported (below are commands that test.vim generates):
+All of the Minitest syntaxes are supported:
 
 * Classic unit syntax
 
@@ -14,7 +14,8 @@ All of the Minitest syntaxes are supported (below are commands that test.vim gen
   end
   ```
   ```
-  ruby -I test math_test.rb --name '/MathTest#test_addition/'
+  :TestNearest
+  => ruby -I test math_test.rb --name '/MathTest#test_addition/'
   ```
 
 * Rails' unit syntax
@@ -27,7 +28,8 @@ All of the Minitest syntaxes are supported (below are commands that test.vim gen
   end
   ```
   ```
-  ruby -I test math_test.rb --name '/MathTest#test_addition/'
+  :TestNearest
+  => ruby -I test math_test.rb --name '/MathTest#test_addition/'
   ```
 
 * Classic spec syntax
@@ -40,7 +42,8 @@ All of the Minitest syntaxes are supported (below are commands that test.vim gen
   end
   ```
   ```
-  ruby -I test math_test.rb --name '/Math#test_\d+_adds numbers/'
+  :TestNearest
+  => ruby -I test math_test.rb --name '/Math#test_\d+_adds numbers/'
   ```
 
 * Explicit spec syntax
@@ -53,7 +56,8 @@ All of the Minitest syntaxes are supported (below are commands that test.vim gen
   end
   ```
   ```
-  ruby -I test math_test.rb --name '/MathTest#test_\d+_adds numbers/'
+  :TestNearest
+  => ruby -I test math_test.rb --name '/MathTest#test_\d+_adds numbers/'
   ```
 
 ## Rake improvements
