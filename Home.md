@@ -1,1 +1,1 @@
-Welcome to the vim-test wiki!
+* [Minitest](https://github.com/janko-m/vim-test/wiki/Minitest)
