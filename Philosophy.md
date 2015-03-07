@@ -2,10 +2,10 @@ Test.vim goes to great lengths to predict what test command it should run. First
 
 For example, the executable for **RSpec** (and **Cucumber**) is chosen as follows:
 
-* If `.zeus.sock` is detected, runs `zeus rspec`
-* Otherwise if `bin/rspec` is detected, runs `bin/rspec` (that covers Spring)
-* Otherwise if `Gemfile` is detected, runs `bundle exec rspec`
-* Otherwise runs `rspec`
+1. If `.zeus.sock` is detected, runs `zeus rspec`
+2. Otherwise if `bin/rspec` is detected, runs `bin/rspec` (that covers Spring)
+3. Otherwise if `Gemfile` is detected, runs `bundle exec rspec`
+4. Otherwise runs `rspec`
 
 If you're using **Minitest**, check out the [dedicated wiki page](https://github.com/janko-m/vim-test/wiki/Minitest) and prepare to get psyched.
 
