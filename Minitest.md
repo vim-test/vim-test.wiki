@@ -60,9 +60,22 @@ All of the Minitest syntaxes are supported:
   => ruby -I test math_test.rb --name '/MathTest#test_\d+_adds numbers/'
   ```
 
-## Rake improvements
+## Detecting the executable
 
-Whether or not you're using Rake for running your Minitest suite, Test.vim has you covered.
+Test.vim's Minitest wrapper chooses the executable using the following logic:
+
+1. If you have a Rakefile with a `Rake::TestTask` defined, or you're using Rails, then
+  1. if `.zeus.sock` is detected run `zeus rake test`,
+  2. otherwise if `bin/rake` is present, run `bin/rake`,
+  3. otherwise if `Gemfile` is present, run `bundle exec rake`,
+  4. otherwise run `rake`.
+2. If Rakefile is *not* present, then
+  1. if `Gemfile` is present, run `bundle exec ruby -I test`,
+  2. otherwise run `ruby -I test`.
+
+Whether or not you're using Rake for running your Minitest suite, Test.vim goes to great lengths to provide the same experience.
+
+### `rake` improvements
 
 When using Rake, it's really difficult to pass test options. Luckily, test.vim has solved that problem for you:
  
@@ -71,7 +84,7 @@ When using Rake, it's really difficult to pass test options. Luckily, test.vim h
 => rake test TEST="your_file_test.rb" TESTOPTS="--seed=1234"
 ```
 
-## No Rake improvements
+### `ruby -I test` improvements
 
 When not using Rake, it's really difficult to run the whole test suite. Test.vim has got your back here as well:
 
