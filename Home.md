@@ -1,4 +1,4 @@
-Test.vim goes to great lengths to predict what test command it should run. Firstly, it automatically recognizes the testing framework. Secondly, it inspect your project environment to figure out what command it should run in the shell.
+Test.vim goes to great lengths to predict what test command you want to run. Firstly, it automatically recognizes the testing framework. Secondly, it inspect your project environment to figure out what command it should run in the shell.
 
 For example, the executable for **RSpec** (and **Cucumber**) is chosen as follows:
 
