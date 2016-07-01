@@ -92,3 +92,11 @@ When not using Rake, it's really difficult to run the whole test suite. Test.vim
 :TestSuite
 => ruby -I test -e 'Dir["./test/**/*_test.rb"].each &method(:require)'
 ```
+
+## M runner
+
+If you want test.vim to use [M](https://github.com/qrush/m) for running tests, you can set the executable:
+
+```vim
+let g:test#ruby#minitest#executable == 'm'
+```
