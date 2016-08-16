@@ -98,5 +98,5 @@ When not using Rake, it's really difficult to run the whole test suite. Test.vim
 If you want test.vim to use [M](https://github.com/qrush/m) for running tests, you can set the executable:
 
 ```vim
-let g:test#ruby#minitest#executable == 'm'
+let g:test#ruby#minitest#executable = 'm'
 ```
